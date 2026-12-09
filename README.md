@@ -68,7 +68,7 @@ Depois, abrir `http://127.0.0.1:8000`.
 
 ## Repositório GitHub
 
-O repositório ainda não foi publicado. Será necessário criar o repositório público no GitHub e associar este projeto com um remoto antes da entrega.
+O repositório público está disponível em [trabalho-pratico-01-RicardoSantos](https://github.com/ronhas123-sys/trabalho-pratico-01-RicardoSantos).
 
 ## Declaração de uso de IA
 
