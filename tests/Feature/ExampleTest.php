@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\Product;
+use App\Models\Episode;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -25,7 +25,7 @@ class ExampleTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $episodes = Product::all();
+        $episodes = Episode::all();
 
         $this->assertCount(24, $episodes);
 
@@ -39,7 +39,7 @@ class ExampleTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        foreach (Product::all() as $episode) {
+        foreach (Episode::all() as $episode) {
             $this->assertNotEmpty($episode->host_name);
             $this->assertNotNull($episode->published_at);
             $this->assertNotEmpty($episode->topics);
@@ -49,18 +49,38 @@ class ExampleTest extends TestCase
         }
     }
 
-    public function test_episode_archive_can_search_and_filter_by_theme(): void
+    public function test_episode_archive_can_search_and_filter_by_podcast(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $response = $this->get(route('episodes.index', [
             'q' => 'ouvir',
-            'tema' => 'conversas-fundamentais',
+            'podcast' => 'conversas-fundamentais',
         ]));
 
         $response->assertOk()
             ->assertSeeText('A arte de ouvir melhor')
             ->assertDontSeeText('Construir marcas com significado');
+    }
+
+    public function test_episode_archive_can_filter_by_duration(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->get(route('episodes.index', ['duracao' => 'curta']))
+            ->assertOk()
+            ->assertSeeText('A arte de ouvir melhor')
+            ->assertDontSeeText('O poder das perguntas certas');
+    }
+
+    public function test_podcast_page_lists_its_episodes(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->get(route('podcasts.show', 'conversas-fundamentais'))
+            ->assertOk()
+            ->assertSeeText('Aurora: Conversas Fundamentais')
+            ->assertSeeText('O poder das perguntas certas');
     }
 
     public function test_saved_episodes_page_is_available(): void
@@ -75,7 +95,7 @@ class ExampleTest extends TestCase
     public function test_episode_details_show_metadata_and_do_not_fake_audio_or_a_transcript(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $episode = Product::where('slug', 'novas-formas-de-pertencer')->firstOrFail();
+        $episode = Episode::where('slug', 'novas-formas-de-pertencer')->firstOrFail();
 
         $this->get(route('episodes.show', $episode))
             ->assertOk()
@@ -102,7 +122,7 @@ class ExampleTest extends TestCase
     public function test_player_controls_are_enabled_only_for_an_episode_with_an_audio_source(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $episode = Product::where('slug', 'novas-formas-de-pertencer')->firstOrFail();
+        $episode = Episode::where('slug', 'novas-formas-de-pertencer')->firstOrFail();
         $episode->update(['audio_url' => 'https://media.example.test/aurora/episode.mp3']);
 
         $this->get(route('episodes.show', $episode))
@@ -115,7 +135,7 @@ class ExampleTest extends TestCase
     public function test_episode_page_renders_a_provided_transcript_as_text(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $episode = Product::where('slug', 'novas-formas-de-pertencer')->firstOrFail();
+        $episode = Episode::where('slug', 'novas-formas-de-pertencer')->firstOrFail();
         $episode->update(['transcript' => "Uma conversa começa com uma pergunta.\nA escuta muda a perspetiva."]);
 
         $this->get(route('episodes.show', $episode))

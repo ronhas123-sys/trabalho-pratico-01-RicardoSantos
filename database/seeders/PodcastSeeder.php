@@ -2,39 +2,39 @@
 
 namespace Database\Seeders;
 
-use App\Models\Collection;
+use App\Models\Podcast;
 use Illuminate\Database\Seeder;
 
-class CollectionSeeder extends Seeder
+class PodcastSeeder extends Seeder
 {
     public function run(): void
     {
-        $collections = [
+        $podcasts = [
             [
-                'name' => 'Conversas Fundamentais',
+                'name' => 'Aurora: Conversas Fundamentais',
                 'slug' => 'conversas-fundamentais',
                 'description' => 'Diálogos profundos sobre ideias, cultura e aquilo que move o mundo.',
             ],
             [
-                'name' => 'Negócios & Criatividade',
+                'name' => 'Aurora: Negócios & Criatividade',
                 'slug' => 'negocios-criatividade',
                 'description' => 'Processos criativos, estratégia e histórias por trás de projetos relevantes.',
             ],
             [
-                'name' => 'Cultura & Sociedade',
+                'name' => 'Aurora: Cultura & Sociedade',
                 'slug' => 'cultura-sociedade',
                 'description' => 'Uma leitura atenta do presente através da arte, sociedade e comportamento.',
             ],
         ];
 
-        Collection::query()
-            ->whereNotIn('slug', array_column($collections, 'slug'))
+        Podcast::query()
+            ->whereNotIn('slug', array_column($podcasts, 'slug'))
             ->delete();
 
-        foreach ($collections as $collection) {
-            Collection::updateOrCreate(
-                ['slug' => $collection['slug']],
-                $collection
+        foreach ($podcasts as $podcast) {
+            Podcast::updateOrCreate(
+                ['slug' => $podcast['slug']],
+                $podcast
             );
         }
     }

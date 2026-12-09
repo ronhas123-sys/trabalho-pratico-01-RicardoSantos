@@ -2,21 +2,21 @@
 
 namespace Database\Seeders;
 
-use App\Models\Collection;
-use App\Models\Product;
+use App\Models\Episode;
+use App\Models\Podcast;
 use Illuminate\Database\Seeder;
 
-class ProductSeeder extends Seeder
+class EpisodeSeeder extends Seeder
 {
     public function run(): void
     {
-        $conversas = Collection::where('slug', 'conversas-fundamentais')->first();
-        $negocios = Collection::where('slug', 'negocios-criatividade')->first();
-        $cultura = Collection::where('slug', 'cultura-sociedade')->first();
+        $conversas = Podcast::where('slug', 'conversas-fundamentais')->first();
+        $negocios = Podcast::where('slug', 'negocios-criatividade')->first();
+        $cultura = Podcast::where('slug', 'cultura-sociedade')->first();
 
-        $products = [
+        $episodes = [
             [
-                'collection_id' => $conversas->id,
+                'podcast_id' => $conversas->id,
                 'name' => 'O poder das perguntas certas',
                 'slug' => 'o-poder-das-perguntas-certas',
                 'price' => 0,
@@ -25,7 +25,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-questions.jpg',
             ],
             [
-                'collection_id' => $conversas->id,
+                'podcast_id' => $conversas->id,
                 'name' => 'Viver com intenção',
                 'slug' => 'viver-com-intencao',
                 'price' => 0,
@@ -34,7 +34,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-intention.jpg',
             ],
             [
-                'collection_id' => $conversas->id,
+                'podcast_id' => $conversas->id,
                 'name' => 'Silêncio, presença e atenção',
                 'slug' => 'silencio-presenca-atencao',
                 'price' => 0,
@@ -43,7 +43,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-silence.jpg',
             ],
             [
-                'collection_id' => $conversas->id,
+                'podcast_id' => $conversas->id,
                 'name' => 'A arte de ouvir melhor',
                 'slug' => 'a-arte-de-ouvir-melhor',
                 'price' => 0,
@@ -52,7 +52,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-listening.jpg',
             ],
             [
-                'collection_id' => $conversas->id,
+                'podcast_id' => $conversas->id,
                 'name' => 'A coragem de mudar de ideias',
                 'slug' => 'coragem-de-mudar-de-ideias',
                 'price' => 0,
@@ -61,7 +61,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-change.jpg',
             ],
             [
-                'collection_id' => $conversas->id,
+                'podcast_id' => $conversas->id,
                 'name' => 'O que nos aproxima',
                 'slug' => 'o-que-nos-aproxima',
                 'price' => 0,
@@ -70,7 +70,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-connection.jpg',
             ],
             [
-                'collection_id' => $conversas->id,
+                'podcast_id' => $conversas->id,
                 'name' => 'Recuperar o tempo da atenção',
                 'slug' => 'recuperar-tempo-da-atencao',
                 'price' => 0,
@@ -79,7 +79,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-attention.jpg',
             ],
             [
-                'collection_id' => $conversas->id,
+                'podcast_id' => $conversas->id,
                 'name' => 'Uma vida menos automática',
                 'slug' => 'uma-vida-menos-automatica',
                 'price' => 0,
@@ -88,7 +88,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-choices.jpg',
             ],
             [
-                'collection_id' => $negocios->id,
+                'podcast_id' => $negocios->id,
                 'name' => 'Construir marcas com significado',
                 'slug' => 'construir-marcas-com-significado',
                 'price' => 0,
@@ -97,7 +97,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-brands.jpg',
             ],
             [
-                'collection_id' => $negocios->id,
+                'podcast_id' => $negocios->id,
                 'name' => 'Criatividade como disciplina',
                 'slug' => 'criatividade-como-disciplina',
                 'price' => 0,
@@ -106,7 +106,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-creativity.jpg',
             ],
             [
-                'collection_id' => $negocios->id,
+                'podcast_id' => $negocios->id,
                 'name' => 'A escala certa',
                 'slug' => 'a-escala-certa',
                 'price' => 0,
@@ -115,7 +115,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-scale.jpg',
             ],
             [
-                'collection_id' => $negocios->id,
+                'podcast_id' => $negocios->id,
                 'name' => 'De uma ideia a algo real',
                 'slug' => 'de-uma-ideia-a-algo-real',
                 'price' => 0,
@@ -124,7 +124,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-ideas.jpg',
             ],
             [
-                'collection_id' => $negocios->id,
+                'podcast_id' => $negocios->id,
                 'name' => 'Empreender com propósito',
                 'slug' => 'empreender-com-proposito',
                 'price' => 0,
@@ -133,7 +133,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-purpose.jpg',
             ],
             [
-                'collection_id' => $negocios->id,
+                'podcast_id' => $negocios->id,
                 'name' => 'O lado invisível de empreender',
                 'slug' => 'lado-invisivel-de-empreender',
                 'price' => 0,
@@ -142,7 +142,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-entrepreneurship.jpg',
             ],
             [
-                'collection_id' => $negocios->id,
+                'podcast_id' => $negocios->id,
                 'name' => 'Equipas que criam futuro',
                 'slug' => 'equipas-que-criam-futuro',
                 'price' => 0,
@@ -151,7 +151,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-teams.jpg',
             ],
             [
-                'collection_id' => $negocios->id,
+                'podcast_id' => $negocios->id,
                 'name' => 'Recomeçar sem começar do zero',
                 'slug' => 'recomecar-sem-comecar-do-zero',
                 'price' => 0,
@@ -160,7 +160,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-restart.jpg',
             ],
             [
-                'collection_id' => $cultura->id,
+                'podcast_id' => $cultura->id,
                 'name' => 'A cultura em movimento',
                 'slug' => 'a-cultura-em-movimento',
                 'price' => 0,
@@ -169,7 +169,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-culture.jpg',
             ],
             [
-                'collection_id' => $cultura->id,
+                'podcast_id' => $cultura->id,
                 'name' => 'O futuro da experiência',
                 'slug' => 'o-futuro-da-experiencia',
                 'price' => 0,
@@ -178,7 +178,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-experience.jpg',
             ],
             [
-                'collection_id' => $cultura->id,
+                'podcast_id' => $cultura->id,
                 'name' => 'A cidade também conta histórias',
                 'slug' => 'cidade-tambem-conta-historias',
                 'price' => 0,
@@ -187,7 +187,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-city.jpg',
             ],
             [
-                'collection_id' => $cultura->id,
+                'podcast_id' => $cultura->id,
                 'name' => 'Música, memória e identidade',
                 'slug' => 'musica-memoria-e-identidade',
                 'price' => 0,
@@ -196,7 +196,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-music-memory.jpg',
             ],
             [
-                'collection_id' => $cultura->id,
+                'podcast_id' => $cultura->id,
                 'name' => 'Quem decide o que é arte?',
                 'slug' => 'quem-decide-o-que-e-arte',
                 'price' => 0,
@@ -205,7 +205,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-art.jpg',
             ],
             [
-                'collection_id' => $cultura->id,
+                'podcast_id' => $cultura->id,
                 'name' => 'A internet mudou a conversa',
                 'slug' => 'internet-mudou-a-conversa',
                 'price' => 0,
@@ -214,7 +214,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-internet.jpg',
             ],
             [
-                'collection_id' => $cultura->id,
+                'podcast_id' => $cultura->id,
                 'name' => 'O futuro da criatividade',
                 'slug' => 'o-futuro-da-criatividade',
                 'price' => 0,
@@ -223,7 +223,7 @@ class ProductSeeder extends Seeder
                 'cover_image' => 'images/podcast/episode-future.jpg',
             ],
             [
-                'collection_id' => $cultura->id,
+                'podcast_id' => $cultura->id,
                 'name' => 'Novas formas de pertencer',
                 'slug' => 'novas-formas-de-pertencer',
                 'price' => 0,
@@ -233,32 +233,32 @@ class ProductSeeder extends Seeder
             ],
         ];
 
-        $topicsByCollection = [
+        $topicsByPodcast = [
             $conversas->id => ['Escuta ativa', 'Reflexão', 'Vida quotidiana'],
             $negocios->id => ['Criatividade', 'Estratégia', 'Projetos'],
             $cultura->id => ['Cultura', 'Sociedade', 'Mudança'],
         ];
 
-        foreach ($products as $index => &$product) {
-            $product['host_name'] = 'Equipa Aurora';
-            $product['published_at'] = now()->subWeeks(count($products) - $index - 1)->toDateString();
-            $product['topics'] = $topicsByCollection[$product['collection_id']];
-            $product['highlights'] = [
-                'Questão central: '.$product['name'].'.',
-                'Ponto de partida: '.$product['description'],
+        foreach ($episodes as $index => &$episode) {
+            $episode['host_name'] = 'Equipa Aurora';
+            $episode['published_at'] = now()->subWeeks(count($episodes) - $index - 1)->toDateString();
+            $episode['topics'] = $topicsByPodcast[$episode['podcast_id']];
+            $episode['highlights'] = [
+                'Questão central: '.$episode['name'].'.',
+                'Ponto de partida: '.$episode['description'],
                 'Para refletir: que pequena mudança podes experimentar no teu dia a dia?',
             ];
         }
-        unset($product);
+        unset($episode);
 
-        Product::query()
-            ->whereNotIn('slug', array_column($products, 'slug'))
+        Episode::query()
+            ->whereNotIn('slug', array_column($episodes, 'slug'))
             ->delete();
 
-        foreach ($products as $product) {
-            Product::updateOrCreate(
-                ['slug' => $product['slug']],
-                $product
+        foreach ($episodes as $episode) {
+            Episode::updateOrCreate(
+                ['slug' => $episode['slug']],
+                $episode
             );
         }
     }

@@ -148,7 +148,7 @@ export function initializePlaylists(announce) {
                 const name = document.createElement('strong');
                 name.textContent = episode.title || 'Episódio';
                 const metadata = document.createElement('span');
-                metadata.textContent = [episode.collection, episode.duration].filter(Boolean).join(' · ');
+                metadata.textContent = [episode.podcast, episode.duration].filter(Boolean).join(' · ');
                 copy.append(name, metadata);
                 main.append(cover, copy);
                 row.append(main);
@@ -184,7 +184,7 @@ export function initializePlaylists(announce) {
         button.dataset.episodeTitle = episode.title || 'Episódio Aurora';
         button.dataset.episodeUrl = episode.url || '';
         button.dataset.episodeCover = episode.cover || '';
-        button.dataset.episodeCollection = episode.collection || 'Aurora Podcast';
+        button.dataset.episodePodcast = episode.podcast || 'Aurora Podcast';
         button.dataset.episodeDuration = episode.duration || '';
         button.dataset.episodeAudio = episode.audioUrl || '';
         if (queue.length > 0) {
@@ -333,7 +333,7 @@ function episodeFromButton(button) {
         title: button.dataset.episodeTitle || 'Episódio Aurora',
         url: button.dataset.episodeUrl || '',
         cover: button.dataset.episodeCover || '',
-        collection: button.dataset.episodeCollection || 'Aurora Podcast',
+        podcast: button.dataset.episodePodcast || 'Aurora Podcast',
         duration: button.dataset.episodeDuration || '',
         audioUrl: button.dataset.episodeAudio || '',
     };

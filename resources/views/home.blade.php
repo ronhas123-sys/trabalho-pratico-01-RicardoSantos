@@ -13,7 +13,7 @@
         </div>
         <div class="hero-stats">
             <div class="hero-stat"><strong>{{ $episodesCount }}</strong><span>episódios</span></div>
-            <div class="hero-stat"><strong>{{ $collections->count() }}</strong><span>temas</span></div>
+            <div class="hero-stat"><strong>{{ $podcasts->count() }}</strong><span>podcasts</span></div>
             <div class="hero-stat"><strong>{{ intdiv($totalMinutes, 60) }}h {{ $totalMinutes % 60 }}m</strong><span>de conversas</span></div>
         </div>
     </section>
@@ -27,16 +27,16 @@
             <a href="{{ route('episodes.index') }}" class="link-arrow">Explorar arquivo →</a>
         </div>
         <div class="release-rail">
-            @foreach($releaseProducts as $product)
-                <a class="release-card" href="{{ route('episodes.show', $product) }}">
+            @foreach($releaseEpisodes as $episode)
+                <a class="release-card" href="{{ route('episodes.show', $episode) }}">
                     <div class="release-art">
-                        <img src="{{ asset($product->cover_image ?: 'images/podcast/hero-studio.jpg') }}" alt="Capa do episódio {{ $product->name }}" loading="lazy">
-                        <span class="release-label">{{ $product->size }}</span>
+                        <img src="{{ asset($episode->cover_image ?: 'images/podcast/hero-studio.jpg') }}" alt="Capa do episódio {{ $episode->name }}" loading="lazy">
+                        <span class="release-label">{{ $episode->size }}</span>
                     </div>
                     <div class="release-copy">
-                        <span class="release-topic">{{ $product->collection->name }}</span>
-                        <h3>{{ $product->name }}</h3>
-                        <p>{{ $product->description }}</p>
+                        <span class="release-topic">{{ $episode->podcast->name }}</span>
+                        <h3>{{ $episode->name }}</h3>
+                        <p>{{ $episode->description }}</p>
                     </div>
                 </a>
             @endforeach
@@ -53,22 +53,22 @@
         <div class="resume-rail" data-resume-list></div>
     </section>
 
-    @if($spotlightProduct)
+    @if($spotlightEpisode)
         <section class="spotlight">
             <div class="spotlight-art">
-                <img src="{{ asset($spotlightProduct->cover_image ?: 'images/podcast/hero-studio.jpg') }}" alt="Capa do episódio {{ $spotlightProduct->name }}">
+                <img src="{{ asset($spotlightEpisode->cover_image ?: 'images/podcast/hero-studio.jpg') }}" alt="Capa do episódio {{ $spotlightEpisode->name }}">
                 <span class="spotlight-art-label">Aurora · Em destaque</span>
             </div>
             <div class="spotlight-content">
                 <span class="spotlight-kicker">Uma conversa para levar contigo</span>
-                <span class="pill">{{ $spotlightProduct->collection->name }}</span>
-                <h2>{{ $spotlightProduct->name }}</h2>
-                <p>{{ $spotlightProduct->description }}</p>
+                <span class="pill">{{ $spotlightEpisode->podcast->name }}</span>
+                <h2>{{ $spotlightEpisode->name }}</h2>
+                <p>{{ $spotlightEpisode->description }}</p>
                 <div class="spotlight-meta">
-                    <span>{{ $spotlightProduct->size }}</span>
+                    <span>{{ $spotlightEpisode->size }}</span>
                     <span>Episódio Aurora</span>
                 </div>
-                <a href="{{ route('episodes.show', $spotlightProduct) }}" class="btn">Descobrir episódio <span aria-hidden="true">→</span></a>
+                <a href="{{ route('episodes.show', $spotlightEpisode) }}" class="btn">Descobrir episódio <span aria-hidden="true">→</span></a>
             </div>
         </section>
     @endif
@@ -76,28 +76,28 @@
     <section class="section-block">
         <div class="section-top">
             <div>
-                <h2>Explorar por tema</h2>
-                <p class="section-sub">Escolhe um tema e encontra a conversa certa para hoje</p>
+                <h2>Explorar podcasts</h2>
+                <p class="section-sub">Escolhe um podcast e encontra a conversa certa para hoje</p>
             </div>
             <a href="{{ route('episodes.index') }}" class="link-arrow">Ver todos os episódios →</a>
         </div>
 
-        <div class="grid-collections">
-            @foreach($collections as $collection)
+        <div class="grid-podcasts">
+            @foreach($podcasts as $podcast)
                 <article class="card">
-                    <div class="card-visual card-visual-dark" style="background-image: linear-gradient(180deg, rgba(5, 9, 26, 0.18), rgba(5, 9, 26, 0.82)), url('{{ asset($collection->products->first()?->cover_image ?? 'images/podcast/hero-studio.jpg') }}');">
-                        <span class="pill pill-dark">Tema</span>
+                    <div class="card-visual card-visual-dark" style="background-image: linear-gradient(180deg, rgba(5, 9, 26, 0.18), rgba(5, 9, 26, 0.82)), url('{{ asset($podcast->episodes->first()?->cover_image ?? 'images/podcast/hero-studio.jpg') }}');">
+                        <span class="pill pill-dark">Podcast</span>
                         <span class="font-display" style="font-size:18px; font-weight:700;">
-                            {{ $collection->products_count }} {{ $collection->products_count === 1 ? 'episódio' : 'episódios' }}
+                            {{ $podcast->episodes_count }} {{ $podcast->episodes_count === 1 ? 'episódio' : 'episódios' }}
                         </span>
                     </div>
                     <div class="card-body">
                         <div>
-                            <h3 class="card-title">{{ $collection->name }}</h3>
-                            <p class="card-desc">{{ $collection->description }}</p>
+                            <h3 class="card-title">{{ $podcast->name }}</h3>
+                            <p class="card-desc">{{ $podcast->description }}</p>
                         </div>
-                        <a href="{{ route('collections.show', $collection) }}" class="btn btn-outline" style="width:100%;">
-                            Explorar tema
+                        <a href="{{ route('podcasts.show', $podcast) }}" class="btn btn-outline" style="width:100%;">
+                            Ver episódios
                         </a>
                     </div>
                 </article>
@@ -114,9 +114,9 @@
             <a href="{{ route('episodes.index') }}" class="link-arrow">Todos os episódios →</a>
         </div>
 
-        <div class="grid-products">
-            @foreach($featuredProducts as $product)
-                <x-product-card :product="$product" />
+        <div class="grid-episodes">
+            @foreach($featuredEpisodes as $episode)
+                <x-episode-card :episode="$episode" />
             @endforeach
         </div>
     </section>

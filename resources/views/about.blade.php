@@ -11,18 +11,18 @@
         </p>
     </section>
 
-    <div class="grid-collections" style="margin-bottom:0;">
+    <div class="grid-podcasts" style="margin-bottom:0;">
         <div class="card">
             <div class="card-body">
                 <span class="pill">Base de Dados</span>
-                <h3 class="card-title">{{ $collectionsCount }} Temas</h3>
+                <h3 class="card-title">{{ $podcastsCount }} Podcasts</h3>
                 <p class="card-desc" style="margin-bottom:0;">Universos distintos para descobrir conversas por assunto.</p>
             </div>
         </div>
         <div class="card">
             <div class="card-body">
                 <span class="pill">Arquivo</span>
-                <h3 class="card-title">{{ $productsCount }} Episódios</h3>
+                <h3 class="card-title">{{ $episodesCount }} Episódios</h3>
                 <p class="card-desc" style="margin-bottom:0;">Conversas organizadas e sempre disponíveis para explorar.</p>
             </div>
         </div>

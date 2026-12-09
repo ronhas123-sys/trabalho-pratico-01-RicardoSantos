@@ -81,7 +81,7 @@ function updateSavedEpisodes() {
 
     if (!hasSearchResults && emptyTitle && emptyCopy) {
         emptyTitle.textContent = 'Não encontrámos episódios';
-        emptyCopy.textContent = 'Tenta outras palavras ou escolhe um tema diferente.';
+        emptyCopy.textContent = 'Tenta outras palavras ou escolhe outro podcast.';
     }
 }
 

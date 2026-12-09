@@ -719,13 +719,13 @@
             border-color: var(--accent);
         }
 
-        .grid-collections {
+        .grid-podcasts {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 20px;
         }
 
-        .grid-products {
+        .grid-episodes {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
             gap: 20px;
@@ -1452,7 +1452,7 @@
             .hero { min-height: 420px; margin-bottom: 42px; }
             .hero h1 { font-size: clamp(34px, 10vw, 46px); }
             .episode-cover { height: 250px; }
-            .grid-products { grid-template-columns: 1fr; }
+            .grid-episodes { grid-template-columns: 1fr; }
             .release-rail { grid-auto-columns: minmax(0, 86%); gap: 12px; }
             .section-top { align-items: flex-start; }
             .archive-heading { align-items: flex-start; }

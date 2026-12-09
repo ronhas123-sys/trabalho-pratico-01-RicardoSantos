@@ -38,7 +38,7 @@
             <img src="" alt="" data-player-cover>
             <div class="player-track-copy">
                 <strong data-player-title>Escolhe um episódio</strong>
-                <span data-player-collection>Aurora Podcast</span>
+                <span data-player-podcast>Aurora Podcast</span>
             </div>
         </div>
         <div class="player-controls">

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'collection_id',
+    'podcast_id',
     'name',
     'slug',
     'price',
@@ -23,7 +23,7 @@ use Illuminate\Support\Str;
     'transcript',
     'audio_url',
 ])]
-class Product extends Model
+class Episode extends Model
 {
     use HasFactory;
 
@@ -36,9 +36,9 @@ class Product extends Model
         ];
     }
 
-    public function collection(): BelongsTo
+    public function podcast(): BelongsTo
     {
-        return $this->belongsTo(Collection::class);
+        return $this->belongsTo(Podcast::class);
     }
 
     public function getAudioSourceUrlAttribute(): ?string

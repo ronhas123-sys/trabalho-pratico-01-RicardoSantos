@@ -94,7 +94,7 @@ export function initializePlayer(announce) {
                 }, { once: true });
             }
             player.querySelector('[data-player-title]').textContent = episode.title;
-            player.querySelector('[data-player-collection]').textContent = episode.collection;
+            player.querySelector('[data-player-podcast]').textContent = episode.podcast;
             const cover = player.querySelector('[data-player-cover]');
             cover.src = safeAssetSource(episode.cover);
             cover.alt = `Capa do episódio ${episode.title}`;
@@ -257,7 +257,7 @@ function renderResumeEpisodes(progress) {
         title.href = safeEpisodeUrl(episode.url);
         title.textContent = episode.title;
         const details = document.createElement('span');
-        details.textContent = `${episode.collection} · ${formatTime(entry.currentTime)} por ouvir`;
+        details.textContent = `${episode.podcast} · ${formatTime(entry.currentTime)} por ouvir`;
         const progressTrack = document.createElement('div');
         progressTrack.className = 'resume-progress';
         const progressFill = document.createElement('span');
@@ -282,7 +282,7 @@ function setPlayerData(button, episode) {
     button.dataset.episodeTitle = episode.title || 'Episódio Aurora';
     button.dataset.episodeUrl = episode.url || '';
     button.dataset.episodeCover = episode.cover || '';
-    button.dataset.episodeCollection = episode.collection || 'Aurora Podcast';
+    button.dataset.episodePodcast = episode.podcast || 'Aurora Podcast';
     button.dataset.episodeDuration = episode.duration || '';
     button.dataset.episodeAudio = episode.audioUrl || '';
     button.setAttribute('aria-label', `Retomar ${episode.title || 'episódio'}`);
@@ -294,7 +294,7 @@ function episodeFromButton(button) {
         title: button.dataset.episodeTitle || 'Episódio Aurora',
         url: button.dataset.episodeUrl || '',
         cover: button.dataset.episodeCover || '',
-        collection: button.dataset.episodeCollection || 'Aurora Podcast',
+        podcast: button.dataset.episodePodcast || 'Aurora Podcast',
         duration: button.dataset.episodeDuration || '',
         audioUrl: button.dataset.episodeAudio || '',
     };

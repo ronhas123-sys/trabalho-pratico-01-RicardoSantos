@@ -2,56 +2,57 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Collection;
-use App\Models\Product;
+use App\Models\Episode;
+use App\Models\Podcast;
+use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        $collections = Collection::withCount('products')
-            ->with(['products' => fn ($query) => $query
-                ->select('id', 'collection_id', 'cover_image')
+        $podcasts = Podcast::withCount('episodes')
+            ->with(['episodes' => fn ($query) => $query
+                ->select('id', 'podcast_id', 'cover_image')
                 ->orderBy('id')])
             ->get();
-        $spotlightProduct = Product::with('collection')
+        $spotlightEpisode = Episode::with('podcast')
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->first();
-        $releaseQuery = Product::with('collection');
+        $releaseQuery = Episode::with('podcast');
 
-        if ($spotlightProduct) {
-            $releaseQuery->where('id', '!=', $spotlightProduct->id);
+        if ($spotlightEpisode) {
+            $releaseQuery->where('id', '!=', $spotlightEpisode->id);
         }
 
-        $releaseProducts = $releaseQuery
+        $releaseEpisodes = $releaseQuery
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->take(3)
             ->get();
-        $excludedIds = $releaseProducts->modelKeys();
+        $excludedIds = $releaseEpisodes->modelKeys();
 
-        if ($spotlightProduct) {
-            $excludedIds[] = $spotlightProduct->id;
+        if ($spotlightEpisode) {
+            $excludedIds[] = $spotlightEpisode->id;
         }
 
-        $featuredProducts = Product::with('collection')
+        $featuredEpisodes = Episode::with('podcast')
             ->whereNotIn('id', $excludedIds)
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->take(4)
             ->get();
-        $episodesCount = Product::count();
-        $totalMinutes = Product::all()->sum(fn (Product $product) => (int) $product->size);
+        $episodesCount = Episode::count();
+        $totalMinutes = Episode::all()->sum(fn (Episode $episode) => (int) $episode->size);
 
-        return view('home', compact('collections', 'spotlightProduct', 'releaseProducts', 'featuredProducts', 'episodesCount', 'totalMinutes'));
+        return view('home', compact('podcasts', 'spotlightEpisode', 'releaseEpisodes', 'featuredEpisodes', 'episodesCount', 'totalMinutes'));
     }
 
-    public function about()
+    public function about(): View
     {
-        $collectionsCount = Collection::count();
-        $productsCount = Product::count();
+        $podcastsCount = Podcast::count();
+        $episodesCount = Episode::count();
 
-        return view('about', compact('collectionsCount', 'productsCount'));
+        return view('about', compact('podcastsCount', 'episodesCount'));
     }
 }

@@ -8,12 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'slug', 'description'])]
-class Collection extends Model
+class Podcast extends Model
 {
     use HasFactory;
 
-    public function products(): HasMany
+    public function episodes(): HasMany
     {
-        return $this->hasMany(Product::class);
+        return $this->hasMany(Episode::class);
     }
 }

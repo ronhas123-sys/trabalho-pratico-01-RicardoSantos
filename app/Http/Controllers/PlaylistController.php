@@ -2,27 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
+use App\Models\Episode;
+use Illuminate\Contracts\View\View;
 
 class PlaylistController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        $episodes = Product::with('collection')
+        $episodes = Episode::with('podcast')
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->get()
-            ->map(fn (Product $product) => [
-                'id' => (string) $product->id,
-                'title' => $product->name,
-                'url' => route('episodes.show', $product),
-                'cover' => asset($product->cover_image ?: 'images/podcast/hero-studio.jpg'),
-                'collection' => $product->collection->name,
-                'duration' => $product->size,
-                'audioUrl' => $product->audio_source_url,
+            ->map(fn (Episode $episode) => [
+                'id' => (string) $episode->id,
+                'title' => $episode->name,
+                'url' => route('episodes.show', $episode),
+                'cover' => asset($episode->cover_image ?: 'images/podcast/hero-studio.jpg'),
+                'podcast' => $episode->podcast->name,
+                'duration' => $episode->size,
+                'audioUrl' => $episode->audio_source_url,
             ])
             ->values();
 
-        return view('products.playlists', compact('episodes'));
+        return view('episodes.playlists', compact('episodes'));
     }
 }

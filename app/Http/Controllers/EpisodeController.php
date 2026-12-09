@@ -2,26 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Collection;
-use App\Models\Product;
+use App\Models\Episode;
+use App\Models\Podcast;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
-class ProductController extends Controller
+class EpisodeController extends Controller
 {
-    public function index(Request $request, bool $savedOnly = false)
+    public function index(Request $request, bool $savedOnly = false): View
     {
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
-            'tema' => ['nullable', 'exists:collections,slug'],
+            'podcast' => ['nullable', 'exists:podcasts,slug'],
             'duracao' => ['nullable', 'in:curta,media,longa'],
             'ordenar' => ['nullable', 'in:recentes,titulo'],
         ]);
 
         $search = trim($filters['q'] ?? '');
-        $selectedTheme = $filters['tema'] ?? '';
+        $selectedPodcast = $filters['podcast'] ?? '';
         $duration = $filters['duracao'] ?? '';
         $sortOrder = $filters['ordenar'] ?? 'recentes';
-        $query = Product::with('collection');
+        $query = Episode::with('podcast');
 
         if ($search !== '') {
             $query->where(function ($query) use ($search) {
@@ -30,8 +31,8 @@ class ProductController extends Controller
             });
         }
 
-        if ($selectedTheme !== '') {
-            $query->whereHas('collection', fn ($query) => $query->where('slug', $selectedTheme));
+        if ($selectedPodcast !== '') {
+            $query->whereHas('podcast', fn ($query) => $query->where('slug', $selectedPodcast));
         }
 
         if ($sortOrder === 'titulo') {
@@ -40,11 +41,11 @@ class ProductController extends Controller
             $query->orderByDesc('published_at')->orderByDesc('id');
         }
 
-        $products = $query->get();
+        $episodes = $query->get();
 
         if ($duration !== '') {
-            $products = $products->filter(function (Product $product) use ($duration) {
-                $minutes = (int) preg_replace('/[^0-9]/', '', $product->size);
+            $episodes = $episodes->filter(function (Episode $episode) use ($duration) {
+                $minutes = (int) preg_replace('/[^0-9]/', '', $episode->size);
 
                 return match ($duration) {
                     'curta' => $minutes < 40,
@@ -55,25 +56,25 @@ class ProductController extends Controller
             })->values();
         }
 
-        $collections = Collection::withCount('products')->orderBy('name')->get();
+        $podcasts = Podcast::withCount('episodes')->orderBy('name')->get();
 
-        return view('products.index', compact('products', 'collections', 'search', 'selectedTheme', 'duration', 'sortOrder', 'savedOnly'));
+        return view('episodes.index', compact('episodes', 'podcasts', 'search', 'selectedPodcast', 'duration', 'sortOrder', 'savedOnly'));
     }
 
-    public function saved(Request $request)
+    public function saved(Request $request): View
     {
         return $this->index($request, true);
     }
 
-    public function show(Product $product)
+    public function show(Episode $episode): View
     {
-        $product->load('collection');
-        $relatedProducts = Product::with('collection')
-            ->where('collection_id', $product->collection_id)
-            ->where('id', '!=', $product->id)
+        $episode->load('podcast');
+        $relatedEpisodes = Episode::with('podcast')
+            ->where('podcast_id', $episode->podcast_id)
+            ->where('id', '!=', $episode->id)
             ->take(3)
             ->get();
 
-        return view('products.show', compact('product', 'relatedProducts'));
+        return view('episodes.show', compact('episode', 'relatedEpisodes'));
     }
 }

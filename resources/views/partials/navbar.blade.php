@@ -23,11 +23,11 @@
             <span class="sidebar-icon" aria-hidden="true">ⓘ</span> Sobre
         </a>
 
-        <span class="sidebar-label sidebar-label-spaced">TEMAS</span>
-        @foreach(\App\Models\Collection::orderBy('name')->get() as $navCollection)
-            <a href="{{ route('collections.show', $navCollection) }}" class="sidebar-link {{ request()->is('temas/' . $navCollection->slug) ? 'is-active' : '' }}">
+        <span class="sidebar-label sidebar-label-spaced">PODCASTS</span>
+        @foreach(\App\Models\Podcast::orderBy('name')->get() as $navPodcast)
+            <a href="{{ route('podcasts.show', $navPodcast) }}" class="sidebar-link {{ request()->is('podcasts/' . $navPodcast->slug) ? 'is-active' : '' }}">
                 <span class="sidebar-dot" aria-hidden="true"></span>
-                <span class="sidebar-link-text">{{ $navCollection->name }}</span>
+                <span class="sidebar-link-text">{{ $navPodcast->name }}</span>
             </a>
         @endforeach
     </nav>
