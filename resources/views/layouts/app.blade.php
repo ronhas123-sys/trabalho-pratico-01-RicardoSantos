@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
@@ -20,7 +20,7 @@
 
     @include('partials.footer')
     <dialog class="playlist-dialog" data-playlist-dialog aria-labelledby="playlist-dialog-title">
-        <h2 id="playlist-dialog-title">Adicionar Ã  playlist</h2>
+        <h2 id="playlist-dialog-title">Adicionar à playlist</h2>
         <p data-playlist-dialog-episode></p>
         <label for="playlist-select">Escolhe uma playlist</label>
         <select id="playlist-select" data-playlist-select></select>
@@ -33,29 +33,29 @@
             <button class="btn" type="submit">Criar</button>
         </form>
     </dialog>
-    <div class="mini-player" data-mini-player hidden role="region" aria-label="Leitor de Ã¡udio Aurora">
+    <div class="mini-player" data-mini-player hidden role="region" aria-label="Leitor de áudio Aurora">
         <div class="player-track">
             <img src="" alt="" data-player-cover>
             <div class="player-track-copy">
-                <strong data-player-title>Escolhe um episÃ³dio</strong>
+                <strong data-player-title>Escolhe um episódio</strong>
                 <span data-player-collection>Aurora Podcast</span>
             </div>
         </div>
         <div class="player-controls">
-            <button type="button" data-player-back aria-label="Recuar 15 segundos">âˆ’15</button>
-            <button type="button" data-player-toggle aria-label="Reproduzir">â–¶</button>
-            <button type="button" data-player-forward aria-label="AvanÃ§ar 15 segundos">+15</button>
+            <button type="button" data-player-back aria-label="Recuar 15 segundos">−15</button>
+            <button type="button" data-player-toggle aria-label="Reproduzir">▶</button>
+            <button type="button" data-player-forward aria-label="Avançar 15 segundos">+15</button>
         </div>
         <div class="player-timeline">
             <time data-player-current>0:00</time>
-            <input class="player-range" type="range" min="0" max="0" value="0" step="1" data-player-progress aria-label="Progresso do episÃ³dio">
+            <input class="player-range" type="range" min="0" max="0" value="0" step="1" data-player-progress aria-label="Progresso do episódio">
             <time data-player-duration>0:00</time>
         </div>
         <label class="player-volume">
             <span>Volume</span>
             <input class="player-range" type="range" min="0" max="1" value="0.8" step="0.05" data-player-volume aria-label="Volume">
         </label>
-        <button class="player-close" type="button" data-player-close aria-label="Fechar leitor">Ã—</button>
+        <button class="player-close" type="button" data-player-close aria-label="Fechar leitor">×</button>
         <audio class="player-audio" data-audio-element preload="metadata"></audio>
     </div>
     <div class="app-status" data-app-status role="status" aria-live="polite"></div>
